@@ -19,12 +19,16 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
       - name: Install dependencies
         run: npm install
 
-      - name: Build Tauri App
-        uses: tauri-apps/tauri-action@v1
-        with:
-          tagName: jieyou-handbook-v__VERSION__
-          releaseName: "洁柚手账 v__VERSION__"
-          releaseDraft: true
+      - name: Build Tauri
+        run: npm run tauri build
