@@ -1,0 +1,15 @@
+[package]
+productName = "解忧日记本"
+version = "0.1.0"
+identifier = "com.jieyou.diary"
+
+[app]
+windows = [{ label = "main", url = "index.html", title = "解忧日记本" }]
+
+[build]
+frontendDist = "../"
+devUrl = "http://localhost:1420"
+
+[bundle]
+active = true
+targets = ["msi"]

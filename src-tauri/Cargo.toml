@@ -1,11 +1,8 @@
 [package]
-name = "jieyou-handbook"
+name = "jieyou-diary"
 version = "0.1.0"
+description = "解忧日记本"
 edition = "2021"
 
 [dependencies]
-tauri = { version = "2", features = [] }
-tauri-plugin-store = "2"
-
-[build-dependencies]
-tauri-build = { version = "2", features = [] }
+tauri = { version = "2.0", features = [] }
