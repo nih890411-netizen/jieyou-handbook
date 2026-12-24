@@ -18,15 +18,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          # 不写 cache，关闭自动缓存锁文件
-
-      - name: Setup Rust
-        uses: tauri-apps/setup-tauri@v1
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Tauri
+      - name: Build Tauri App
         uses: tauri-apps/tauri-action@v1
         with:
           tagName: jieyou-handbook-v__VERSION__
