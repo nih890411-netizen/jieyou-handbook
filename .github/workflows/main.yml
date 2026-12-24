@@ -18,23 +18,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
+          # 不写 cache，关闭自动缓存锁文件
 
       - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Rust
-        uses: swatinem/rust-cache@v2
-        with:
-          workspaces: './src-tauri -> target'
+        uses: tauri-apps/setup-tauri@v1
 
       - name: Install dependencies
         run: npm install
 
-      - name: Build Tauri & Release
+      - name: Build Tauri
         uses: tauri-apps/tauri-action@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: jieyou-handbook-v__VERSION__
           releaseName: "洁柚手账 v__VERSION__"
